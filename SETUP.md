@@ -248,17 +248,11 @@ Use **Edit → Find** (or Ctrl+F / Cmd+F) to search for and replace:
 
 | Find | Replace with |
 |------|-------------|
-| `CJ's Closet Admin` | Your store name + " Admin" |
-| `Callan's Closet` | Your store name |
-| `Lead Time 'Callandar'` | Whatever you want the subtitle to say |
+| `Orders Admin` | Your store name + " Admin" |
+| `My Store` | Your store name |
+| `Lead Time Calendar` | Whatever you want the subtitle to say |
 
-### Your logo (`admin/logo.png`)
-
-Replace this file with your own logo image. Keep the filename exactly `logo.png`.
-
-- **Mac:** Drag your image into the `admin/` folder in VS Code's file panel, then rename it
-- **Windows:** Copy your image file into the `lead-time-tracker/admin/` folder in File Explorer, rename it
-- **Chromebook:** Open the Files app → drag your image into the `admin/` folder under Linux Files
+The app icon defaults to a 📦 emoji. If you'd like to use a custom image instead, swap the emoji `<div>` elements in the HTML for `<img>` tags pointing to your logo file.
 
 ---
 
@@ -331,9 +325,11 @@ netlify deploy --dir=. --prod
 ## Step 7 — Add the Widget to Squarespace
 
 1. Open `squarespace-embed.html` in VS Code
-2. Find `https://lead-time-tracker.netlify.app` and replace it with your own Netlify URL
+2. Find `https://YOUR-NETLIFY-SITE.netlify.app` and replace it with your actual Netlify URL
 3. Select all the code (Ctrl+A or Cmd+A) and copy it
 4. In Squarespace: edit the page you want → add a **Code Block** → paste the code in → save
+
+There's also a `squarespace-button.html` — a button + modal version of the same widget. Same process: replace the placeholder URL and paste into a Code Block.
 
 ---
 

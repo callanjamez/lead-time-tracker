@@ -142,9 +142,9 @@ and connect everything for you automatically.${c.reset}
   // admin/index.html — branding
   let adminHtml = fs.readFileSync("admin/index.html", "utf8");
   adminHtml = adminHtml
-    .replace(/CJ's Closet Admin/g,    `${storeName} Admin`)
-    .replace(/Callan's Closet/g,      storeName)
-    .replace(/Lead Time 'Callandar'/g, adminSubtitle);
+    .replace(/Orders Admin/g,       `${storeName} Admin`)
+    .replace(/My Store/g,           storeName)
+    .replace(/Lead Time Calendar/g, adminSubtitle);
   fs.writeFileSync("admin/index.html", adminHtml);
   ok("admin/index.html — branding updated");
 
@@ -185,9 +185,14 @@ and connect everything for you automatically.${c.reset}
 
   // Update squarespace embed with real URL
   let embed = fs.readFileSync("squarespace-embed.html", "utf8");
-  embed = embed.replace(/https:\/\/lead-time-tracker\.netlify\.app/g, netlifyUrl);
+  embed = embed.replace(/https:\/\/YOUR-NETLIFY-SITE\.netlify\.app/g, netlifyUrl);
   fs.writeFileSync("squarespace-embed.html", embed);
   ok("squarespace-embed.html — URL updated");
+
+  let btn = fs.readFileSync("squarespace-button.html", "utf8");
+  btn = btn.replace(/https:\/\/YOUR-NETLIFY-SITE\.netlify\.app/g, netlifyUrl);
+  fs.writeFileSync("squarespace-button.html", btn);
+  ok("squarespace-button.html — URL updated");
 
   // ── Environment Variables ─────────────────────────────────────────────────────
   section("Setting Environment Variables");

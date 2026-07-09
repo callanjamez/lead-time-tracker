@@ -1,10 +1,9 @@
-<!-- Callandar Widget — paste into a Squarespace Code Block on product/shop pages -->
-<link href="https://fonts.googleapis.com/css2?family=Shrikhand&display=swap" rel="stylesheet">
+<!-- Lead Time Widget — paste into a Squarespace Code Block on product/shop pages -->
 
 <div style="
   font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  background: #fdf8f4;
-  border: 1px solid #e8d5c4;
+  background: #f8f9fa;
+  border: 1px solid #e0e0e0;
   border-radius: 14px;
   padding: 12px 20px 14px;
   max-width: 480px;
@@ -12,26 +11,26 @@
   text-align: center;
 ">
   <div style="
-    font-family: 'Shrikhand', cursive;
-    font-size: 18px;
-    color: #c4845f;
+    font-size: 16px;
+    font-weight: 700;
+    color: #1a1a2e;
     margin-bottom: 2px;
-  ">🍑 Shipping Callandar 🍑</div>
+  ">📦 Shipping Lead Time</div>
 
   <div style="
     width: 100%;
     height: 1px;
-    background: linear-gradient(to right, transparent, #e8d5c4, transparent);
+    background: linear-gradient(to right, transparent, #e0e0e0, transparent);
     margin: 8px 0;
   "></div>
 
   <div style="font-size: 12px; color: #888; margin-bottom: 4px;">
-    📦 Orders placed today estimated to ship by
+    Orders placed today estimated to ship by
   </div>
 
-  <div id="callandar-product-date" style="
-    font-family: 'Shrikhand', cursive;
+  <div id="lead-time-product-date" style="
     font-size: 24px;
+    font-weight: 700;
     color: #1a1a1a;
     min-height: 30px;
   ">loading…</div>
@@ -39,13 +38,13 @@
 
 <script>
 (function () {
-  fetch("https://lead-time-tracker.netlify.app/.netlify/functions/lead-time")
+  fetch("https://YOUR-NETLIFY-SITE.netlify.app/.netlify/functions/lead-time")
     .then(function (r) { return r.json(); })
     .then(function (data) {
-      document.getElementById("callandar-product-date").textContent = data.estimatedDate || "—";
+      document.getElementById("lead-time-product-date").textContent = data.estimatedDate || "—";
     })
     .catch(function () {
-      var el = document.getElementById("callandar-product-date");
+      var el = document.getElementById("lead-time-product-date");
       el.textContent = "Check back soon";
       el.style.fontSize = "14px";
       el.style.color = "#aaa";

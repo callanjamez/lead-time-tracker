@@ -3,12 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>CJ's Closet Admin</title>
-  <link rel="apple-touch-icon" href="/admin/logo.png">
-  <link rel="icon" href="/admin/logo.png">
+  <title>Orders Admin</title>
   <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-title" content="CJ's Closet Admin">
-  <link href="https://fonts.googleapis.com/css2?family=Shrikhand&display=swap" rel="stylesheet">
+  <meta name="apple-mobile-web-app-title" content="Orders Admin">
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
 
@@ -77,8 +74,8 @@
       position: sticky; top: 0; z-index: 100;
     }
     .header-logo { height: 48px; object-fit: contain; margin-bottom: 2px; }
-    .brand-name { font-family: 'Shrikhand', cursive; font-size: 28px; color: white; line-height: 1.1; text-align: center; }
-    .brand-sub  { font-family: 'Shrikhand', cursive; font-size: 14px; color: rgba(255,255,255,0.55); text-align: center; }
+    .brand-name { font-size: 22px; font-weight: 700; color: white; line-height: 1.1; text-align: center; }
+    .brand-sub  { font-size: 13px; color: rgba(255,255,255,0.55); text-align: center; }
 
     /* ── QUEUE SECTION ── */
     #queue-section {
@@ -187,7 +184,7 @@
     .timing-dot {
       width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0;
     }
-    .timing-dot.counts { background: #c4845f; }
+    .timing-dot.counts { background: #2563eb; }
     .timing-dot.exempt { background: #ddd; }
 
     .order-footer {
@@ -221,8 +218,8 @@
     .wear-days-badge {
       font-size: 11px;
       font-weight: 700;
-      color: #c4845f;
-      background: #fdf0e8;
+      color: #2563eb;
+      background: #eff6ff;
       padding: 3px 8px;
       border-radius: 20px;
       white-space: nowrap;
@@ -353,8 +350,8 @@
 
 <!-- PIN Screen -->
 <div id="pin-screen">
-  <img class="app-icon" src="/admin/logo.png" alt="Logo">
-  <div class="app-title">CJ's Closet Admin</div>
+  <div style="font-size: 72px; line-height: 1;">📦</div>
+  <div class="app-title">Orders Admin</div>
   <p class="pin-subtitle">Enter your 4-digit PIN</p>
   <div class="pin-dots" id="pin-dots">
     <div class="pin-dot" id="dot-0"></div>
@@ -382,9 +379,9 @@
 <!-- Calendar Screen -->
 <div id="cal-screen">
   <div class="cal-header">
-    <img class="header-logo" src="/admin/logo.png" alt="Logo">
-    <div class="brand-name">Callan's Closet</div>
-    <div class="brand-sub">Admin "Callandar"</div>
+    <div style="font-size: 32px; line-height: 1;">📦</div>
+    <div class="brand-name">My Store</div>
+    <div class="brand-sub">Lead Time Calendar</div>
   </div>
 
   <!-- Queue -->

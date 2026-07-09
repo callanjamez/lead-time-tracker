@@ -1,9 +1,8 @@
-<!-- Callandar Button + Modal — paste into a Squarespace Code Block on the homepage -->
-<link href="https://fonts.googleapis.com/css2?family=Shrikhand&display=swap" rel="stylesheet">
+<!-- Lead Time Button + Modal — paste into a Squarespace Code Block on the homepage -->
 
 <!-- Button -->
 <div style="text-align: center; padding: 8px 0;">
-  <button onclick="document.getElementById('callandar-modal').style.display='flex'" style="
+  <button onclick="document.getElementById('lead-time-modal').style.display='flex'" style="
     background: none;
     border: none;
     cursor: pointer;
@@ -27,7 +26,7 @@
 </div>
 
 <!-- Modal Overlay -->
-<div id="callandar-modal" onclick="if(event.target===this)this.style.display='none'" style="
+<div id="lead-time-modal" onclick="if(event.target===this)this.style.display='none'" style="
   display: none;
   position: fixed;
   inset: 0;
@@ -38,7 +37,7 @@
   padding: 24px;
 ">
   <div style="
-    background: #fdf8f4;
+    background: white;
     border-radius: 16px;
     padding: 28px 24px 24px;
     max-width: 380px;
@@ -48,7 +47,7 @@
     box-shadow: 0 20px 60px rgba(0,0,0,0.2);
   ">
     <!-- Close -->
-    <button onclick="document.getElementById('callandar-modal').style.display='none'" style="
+    <button onclick="document.getElementById('lead-time-modal').style.display='none'" style="
       position: absolute;
       top: 14px;
       right: 16px;
@@ -62,11 +61,12 @@
 
     <!-- Title -->
     <div style="
-      font-family: 'Shrikhand', cursive;
-      font-size: 22px;
-      color: #c4845f;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      font-size: 20px;
+      font-weight: 700;
+      color: #1a1a2e;
       margin-bottom: 4px;
-    ">🍑 Shipping Callandar 🍑</div>
+    ">📦 Shipping Lead Time</div>
 
     <div style="
       font-size: 11px;
@@ -79,17 +79,18 @@
     <div style="
       width: 100%;
       height: 1px;
-      background: linear-gradient(to right, transparent, #e8d5c4, transparent);
+      background: linear-gradient(to right, transparent, #e0e0e0, transparent);
       margin-bottom: 18px;
     "></div>
 
     <div style="font-size: 13px; color: #888; margin-bottom: 8px;">
-      📦 Orders placed today estimated to ship by
+      Orders placed today estimated to ship by
     </div>
 
-    <div id="callandar-modal-date" style="
-      font-family: 'Shrikhand', cursive;
-      font-size: 30px;
+    <div id="lead-time-modal-date" style="
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      font-size: 28px;
+      font-weight: 700;
       color: #1a1a1a;
       min-height: 38px;
     ">loading…</div>
@@ -98,13 +99,13 @@
 
 <script>
 (function () {
-  fetch("https://lead-time-tracker.netlify.app/.netlify/functions/lead-time")
+  fetch("https://YOUR-NETLIFY-SITE.netlify.app/.netlify/functions/lead-time")
     .then(function (r) { return r.json(); })
     .then(function (data) {
-      document.getElementById("callandar-modal-date").textContent = data.estimatedDate || "—";
+      document.getElementById("lead-time-modal-date").textContent = data.estimatedDate || "—";
     })
     .catch(function () {
-      var el = document.getElementById("callandar-modal-date");
+      var el = document.getElementById("lead-time-modal-date");
       el.textContent = "Check back soon";
       el.style.fontSize = "16px";
       el.style.color = "#aaa";
