@@ -55,6 +55,22 @@ Go to ShipStation → Settings (gear icon) → Account → API Settings. Your AP
 
 ---
 
+## Prefer to Run a Script Instead?
+
+If you'd rather answer a series of questions and have everything configured and deployed automatically, run the included setup script after completing Step 1 (installing the tools):
+
+```
+node setup.js
+```
+
+It will ask for all the info below, customize the code, deploy to Netlify, and set every environment variable for you. You'll only need to paste the final embed code into Squarespace.
+
+---
+
+## Prefer to Do It Step by Step? Follow the Guide Below
+
+---
+
 ## Want Help Setting This Up? Use Claude Code
 
 This guide is written so you can follow it yourself — but if you'd rather have an AI walk you through every step interactively, **Claude Code** makes this significantly easier. Think of it like a developer friend who reads your screen, types the commands, and fixes things when they break.
