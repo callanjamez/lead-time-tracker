@@ -4,6 +4,35 @@ This app gives your Squarespace + ShipStation store a live **order lead time wid
 
 ---
 
+## Want Help Setting This Up? Use Claude Code
+
+This guide is written so you can follow it yourself — but if you'd rather have an AI walk you through every step, answer your questions, and help debug anything that goes wrong, **Claude Code** makes this significantly easier. Think of it like texting a developer friend who can actually see your screen and type code for you.
+
+### What is Claude Code?
+It's an AI coding assistant made by Anthropic. You give it instructions in plain English and it reads, writes, and edits code for you. You don't need to know how to code to use it — you just need to be able to describe what you want.
+
+### How to get it
+
+1. Go to **[claude.ai](https://claude.ai)** and create a free account (or log in if you have one)
+2. Download the **Claude Code desktop app** from **[claude.ai/download](https://claude.ai/download)** — it's available for Mac and Windows
+3. Open the app and log in
+
+That's it. No extra installs, no terminal needed to get started.
+
+### How to use it with this guide
+
+Once you have Claude Code open:
+
+1. Open your terminal in the project folder (on Mac: right-click the folder → "New Terminal at Folder")
+2. Type `claude` and press Enter — this opens Claude Code in your terminal
+3. Paste this message to get started:
+
+   > "I'm setting up a lead time tracker app for my Squarespace store using this repo: https://github.com/callanjamez/lead-time-tracker — can you walk me through the SETUP.md step by step? I'm not a developer but I'm comfortable following instructions."
+
+Claude will read the setup guide and walk you through each step interactively. If something goes wrong or you get an error message, just paste it in and Claude will figure out what happened.
+
+---
+
 ## Before You Start — What to Gather
 
 Work through this checklist before touching any code. Having everything ready will make setup smooth.
