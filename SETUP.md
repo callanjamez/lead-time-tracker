@@ -2,44 +2,54 @@
 
 This app gives your Squarespace + ShipStation store a live **order lead time widget** for your homepage and a **mobile admin app** to manage blackout dates and view your order queue — including Google Drive folder creation for digital orders.
 
+> **Note:** This guide is written for **Chromebook** users.
+
 ---
 
 ## Want Help Setting This Up? Use Claude Code
 
-This guide is written so you can follow it yourself — but if you'd rather have an AI walk you through every step, answer your questions, and help debug anything that goes wrong, **Claude Code** makes this significantly easier. Think of it like texting a developer friend who can actually see your screen and type code for you.
+This guide is written so you can follow it yourself — but if you'd rather have an AI walk you through every step, answer your questions, and help fix anything that goes wrong, **Claude Code** makes this significantly easier. Think of it like texting a developer friend who can actually read your screen and type the commands for you.
 
 ### What is Claude Code?
-It's an AI coding assistant made by Anthropic. You give it instructions in plain English and it reads, writes, and edits code for you. You don't need to know how to code to use it — you just need to be able to describe what you want.
+It's an AI coding assistant made by Anthropic. You give it instructions in plain English and it reads, writes, and edits code for you. You don't need to know how to code — you just need to be able to describe what you want.
 
-### How to get it
+### How to get it on a Chromebook
 
-1. Go to **[claude.ai](https://claude.ai)** and create a free account (or log in if you have one)
-2. Download the **Claude Code desktop app** from **[claude.ai/download](https://claude.ai/download)** — it's available for Mac and Windows
-3. Open the app and log in
+The Claude Code desktop app is Mac/Windows only, but on a Chromebook you can use it two ways:
 
-That's it. No extra installs, no terminal needed to get started.
+**Option A — Web app (easiest, no install):**
+1. Open Chrome and go to **[claude.ai/code](https://claude.ai/code)**
+2. Sign up for a free Anthropic account (or log in if you have one)
+3. That's it — you can use it right in the browser
+
+**Option B — Terminal app (more powerful, recommended once Linux is set up):**
+
+After you complete Step 1 below (enabling Linux), open your Linux Terminal and run:
+```
+npm install -g @anthropic-ai/claude-code
+```
+Then type `claude` to launch it.
 
 ### How to use it with this guide
 
-Once you have Claude Code open:
+Once Claude Code is open (web or terminal):
 
-1. Open your terminal in the project folder (on Mac: right-click the folder → "New Terminal at Folder")
-2. Type `claude` and press Enter — this opens Claude Code in your terminal
-3. Paste this message to get started:
+1. Paste this message to get started:
 
-   > "I'm setting up a lead time tracker app for my Squarespace store using this repo: https://github.com/callanjamez/lead-time-tracker — can you walk me through the SETUP.md step by step? I'm not a developer but I'm comfortable following instructions."
+   > "I'm setting up a lead time tracker app for my Squarespace store using this repo: https://github.com/callanjamez/lead-time-tracker — can you walk me through the SETUP.md step by step? I'm on a Chromebook and I'm not a developer but I'm comfortable following instructions."
 
-Claude will read the setup guide and walk you through each step interactively. If something goes wrong or you get an error message, just paste it in and Claude will figure out what happened.
+2. Claude will read the setup guide and walk you through each step interactively
+3. If something goes wrong or you get an error message, just paste it in and Claude will figure out what happened
 
 ---
 
 ## Before You Start — What to Gather
 
-Work through this checklist before touching any code. Having everything ready will make setup smooth.
+Work through this checklist before touching any code. Having everything ready makes setup smooth.
 
 ### Accounts you need
 - [ ] [Netlify](https://netlify.com) account (free tier is fine)
-- [ ] [Google Cloud](https://console.cloud.google.com) account (free, uses your Google account)
+- [ ] [Google Cloud](https://console.cloud.google.com) account (free — just uses your existing Google account)
 - [ ] ShipStation account (you already have this)
 
 ### Info to collect
@@ -57,40 +67,79 @@ Work through this checklist before touching any code. Having everything ready wi
 
 ---
 
-## Step 1 — Install the Tools
+## Step 1 — Enable Linux on Your Chromebook
 
-You'll need two things on your computer:
+Chromebooks can run Linux apps, but you need to turn it on first. This is how you'll run the terminal commands throughout this guide.
 
-1. **Node.js** — download and install from [nodejs.org](https://nodejs.org) (choose the LTS version)
-2. **Netlify CLI** — open your terminal and run:
-   ```
-   npm install -g netlify-cli
-   ```
+1. Click the clock in the bottom-right corner → **Settings** (gear icon)
+2. In the left sidebar, click **Advanced → Developers**
+3. Next to "Linux development environment," click **Turn on**
+4. Follow the on-screen prompts (leave all default options as-is)
+5. When it's done, a **Terminal** window will open automatically
+
+To open the Terminal in the future: press the Search key (circle icon on keyboard) and type **Terminal**, then click the penguin icon.
 
 ---
 
-## Step 2 — Get the Code
+## Step 2 — Install the Tools
 
-Clone this repo to your computer:
+In your Linux Terminal, run these commands one at a time. Copy and paste each line, then press Enter and wait for it to finish before doing the next one.
+
+**Update your system:**
 ```
-git clone https://github.com/YOUR_USERNAME/lead-time-tracker.git
+sudo apt update && sudo apt upgrade -y
+```
+
+**Install Node.js and git:**
+```
+sudo apt install -y nodejs npm git
+```
+
+**Verify they installed correctly** (you should see version numbers):
+```
+node --version
+git --version
+```
+
+**Install the Netlify CLI:**
+```
+sudo npm install -g netlify-cli
+```
+
+**Install a code editor (VS Code):**
+```
+sudo apt install -y wget gpg
+wget -qO- https://packages.microsoft.com/keys/microsoft.asc | gpg --dearmor > packages.microsoft.gpg
+sudo install -o root -g root -m 644 packages.microsoft.gpg /etc/apt/trusted.gpg.d/
+echo "deb [arch=amd64] https://packages.microsoft.com/repos/code stable main" | sudo tee /etc/apt/sources.list.d/vscode.list
+sudo apt update && sudo apt install -y code
+```
+
+To open VS Code after installing: press the Search key and type **Visual Studio Code**.
+
+---
+
+## Step 3 — Get the Code
+
+In your Terminal, run:
+```
+git clone https://github.com/callanjamez/lead-time-tracker.git
 cd lead-time-tracker
-```
-
-Install dependencies:
-```
 npm install
 ```
 
+To open the project in VS Code:
+```
+code .
+```
+
 ---
 
-## Step 3 — Customize the Code
-
-Open the project in a code editor (VS Code works great).
+## Step 4 — Customize the Code
 
 ### Your SKUs (`netlify/functions/lead-time.js`)
 
-Find this line near the top:
+In VS Code, open `netlify/functions/lead-time.js` and find this line near the top:
 ```js
 const TIMING_EXEMPT = new Set(["EXTRA-ICING", "5-MIN-VID"]);
 ```
@@ -98,7 +147,7 @@ Replace the example SKUs with your actual add-on SKU codes. Keep the quotes and 
 
 ### Your branding (`admin/index.html`)
 
-Search the file for these strings and replace them with your own:
+Open `admin/index.html` in VS Code. Use **Edit → Find** (or Ctrl+F) to search for these and replace them:
 
 | Find | Replace with |
 |------|-------------|
@@ -110,17 +159,19 @@ Search the file for these strings and replace them with your own:
 
 Replace this file with your own logo image. Keep the filename `logo.png`.
 
+To move a file into the project from your Chromebook's Files app: open **Files** → drag your logo image into the `lead-time-tracker/admin/` folder inside the **Linux files** section.
+
 ### The Squarespace widget (`squarespace-embed.html`)
 
 Find this URL in the file:
 ```
 https://lead-time-tracker.netlify.app
 ```
-You'll replace it with your own Netlify URL after you deploy (Step 5).
+You'll replace it with your own Netlify URL after you deploy (Step 6).
 
 ---
 
-## Step 4 — Set Up Google Drive Integration
+## Step 5 — Set Up Google Drive Integration
 
 This lets the admin app create a Drive folder for each digital order with one tap.
 
@@ -131,36 +182,39 @@ This lets the admin app create a Drive folder for each digital order with one ta
 5. Go to **APIs & Services → Credentials → Create Credentials → Service Account**
 6. Give it any name (e.g. "store-admin"), click through to finish
 7. Click the service account you just created → go to the **Keys** tab
-8. Click **Add Key → Create new key → JSON** — a file will download
-9. Open that JSON file and find:
+8. Click **Add Key → Create new key → JSON** — a file will download to your Chromebook
+9. Open that JSON file (it opens in a text editor or Chrome) and find:
    - `client_email` — copy this value (looks like an email address)
    - `private_key` — copy this value (long block starting with `-----BEGIN`)
-10. Go back to Google Drive, open the folder you created for order folders
+10. Go to Google Drive, open the folder you created for order folders
 11. Click **Share** and share it with the `client_email` address, giving it **Editor** access
 
 ---
 
-## Step 5 — Deploy to Netlify
+## Step 6 — Deploy to Netlify
 
-In your terminal (inside the project folder):
+In your Terminal (make sure you're inside the `lead-time-tracker` folder — if not, run `cd lead-time-tracker`):
 
+Log in to Netlify:
 ```
 netlify login
 ```
-This opens a browser — log in to your Netlify account.
+This opens a browser tab — log in to your Netlify account and click Authorize.
 
+Create your project:
 ```
 netlify sites:create --name your-store-name
 ```
 Pick any name — this becomes part of your URL (e.g. `your-store-name.netlify.app`).
 
+Deploy:
 ```
 netlify deploy --dir=. --prod
 ```
 
 ---
 
-## Step 6 — Set Environment Variables in Netlify
+## Step 7 — Set Environment Variables in Netlify
 
 Go to your [Netlify dashboard](https://app.netlify.com) → your project → **Site Configuration → Environment Variables → Add a variable**.
 
@@ -172,37 +226,38 @@ Add each of these:
 | `SS_API_SECRET` | Your ShipStation API Secret |
 | `ADMIN_PIN` | Any 4-digit PIN you'll use to log in |
 | `NETLIFY_SITE_ID` | Netlify dashboard → Site Configuration → General → **Site ID** |
-| `NETLIFY_AUTH_TOKEN` | Netlify dashboard → top-right avatar → **User Settings → Applications → New access token** (give it any name) |
+| `NETLIFY_AUTH_TOKEN` | Netlify → top-right avatar → **User Settings → Applications → New access token** |
 | `GOOGLE_CLIENT_EMAIL` | The `client_email` from your service account JSON |
-| `GOOGLE_PRIVATE_KEY` | The `private_key` from your service account JSON (paste the whole thing) |
-| `GOOGLE_DRIVE_FOLDER_ID` | The folder ID you copied from your Drive URL |
+| `GOOGLE_PRIVATE_KEY` | The `private_key` from your service account JSON (paste the whole block) |
+| `GOOGLE_DRIVE_FOLDER_ID` | The folder ID from your Drive URL |
 
-After adding all variables, redeploy so the functions pick them up:
+After adding all variables, redeploy:
 ```
 netlify deploy --dir=. --prod
 ```
 
 ---
 
-## Step 7 — Add the Widget to Squarespace
+## Step 8 — Add the Widget to Squarespace
 
-1. Open `squarespace-embed.html` and replace `https://lead-time-tracker.netlify.app` with your actual Netlify URL (e.g. `https://your-store-name.netlify.app`)
-2. Copy the entire contents of the file
-3. In Squarespace, add a **Code Block** to your page and paste it in
+1. Open `squarespace-embed.html` in VS Code
+2. Replace `https://lead-time-tracker.netlify.app` with your actual Netlify URL
+3. Select all the code (Ctrl+A), copy it (Ctrl+C)
+4. In Squarespace, add a **Code Block** to your desired page and paste it in
 
 ---
 
-## Step 8 — Access Your Admin App
+## Step 9 — Access Your Admin App
 
-Visit `https://your-store-name.netlify.app/admin` on your phone or browser and log in with your PIN.
+Visit `https://your-store-name.netlify.app/admin` in your browser and log in with your PIN.
 
-**To save it to your iPhone home screen:** open it in Safari → tap the Share button → **Add to Home Screen**
+**To save it to your Android home screen:** open it in Chrome → tap the three-dot menu → **Add to Home screen**
 
 ---
 
 ## How It Works
 
-- **Lead time widget** — fetches your live ShipStation queue every time a customer loads the page and calculates your estimated ship date based on how many orders are ahead and your blackout dates
+- **Lead time widget** — fetches your live ShipStation queue every time a customer loads the page and calculates the estimated ship date based on pending orders and your blackout dates
 - **Admin app** — PIN-protected mobile webapp where you can view your order queue, see item images and customer notes, create Google Drive folders for digital orders, and manage blackout dates
 - **Blackout dates** — tap any day on the calendar to mark it as unavailable (trips, days off, etc.) — the lead time calculation automatically skips those days
 - **Auto-updates** — once an order is marked as shipped in ShipStation it disappears from the queue automatically
@@ -211,10 +266,14 @@ Visit `https://your-store-name.netlify.app/admin` on your phone or browser and l
 
 ## Troubleshooting
 
-**The widget shows "Check back soon"** — your ShipStation API credentials are probably wrong or set in the wrong Netlify project. Double-check `SS_API_KEY` and `SS_API_SECRET`.
+**The widget shows "Check back soon"** — your ShipStation API credentials are probably wrong or not set in Netlify. Double-check `SS_API_KEY` and `SS_API_SECRET`.
 
-**Admin app save button says "Failed"** — check that `NETLIFY_SITE_ID`, `NETLIFY_AUTH_TOKEN`, and `ADMIN_PIN` are all set correctly.
+**Admin app save button says "Failed"** — check that `NETLIFY_SITE_ID`, `NETLIFY_AUTH_TOKEN`, and `ADMIN_PIN` are all set correctly in Netlify.
 
 **Drive button says "Error"** — make sure you shared the Drive folder with your service account email (Editor access), and that `GOOGLE_DRIVE_FOLDER_ID` matches the folder's URL.
 
 **Lead time seems wrong** — check that your add-on SKUs in `lead-time.js` exactly match what appears in ShipStation (case-sensitive).
+
+**Terminal command says "permission denied"** — add `sudo ` to the front of the command and try again.
+
+**Can't find the Terminal** — press the Search key (circle on keyboard) and type "Terminal". If it's not there, go back to Step 1 and make sure Linux is enabled.
