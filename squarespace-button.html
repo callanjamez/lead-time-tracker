@@ -1,0 +1,113 @@
+<!-- Callandar Button + Modal — paste into a Squarespace Code Block on the homepage -->
+<link href="https://fonts.googleapis.com/css2?family=Shrikhand&display=swap" rel="stylesheet">
+
+<!-- Button -->
+<div style="text-align: center; padding: 8px 0;">
+  <button onclick="document.getElementById('callandar-modal').style.display='flex'" style="
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 4px;
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    transition: transform 0.15s;
+  " onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
+    <span style="font-size: 48px; line-height: 1; filter: drop-shadow(0 2px 4px rgba(0,0,0,0.15));">📦</span>
+    <span style="
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      font-size: 11px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: #ffffff;
+      font-weight: 600;
+    ">Check Lead Time</span>
+  </button>
+</div>
+
+<!-- Modal Overlay -->
+<div id="callandar-modal" onclick="if(event.target===this)this.style.display='none'" style="
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.5);
+  z-index: 99999;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+">
+  <div style="
+    background: #fdf8f4;
+    border-radius: 16px;
+    padding: 28px 24px 24px;
+    max-width: 380px;
+    width: 100%;
+    position: relative;
+    text-align: center;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+  ">
+    <!-- Close -->
+    <button onclick="document.getElementById('callandar-modal').style.display='none'" style="
+      position: absolute;
+      top: 14px;
+      right: 16px;
+      background: none;
+      border: none;
+      font-size: 20px;
+      cursor: pointer;
+      color: #bbb;
+      line-height: 1;
+    ">✕</button>
+
+    <!-- Title -->
+    <div style="
+      font-family: 'Shrikhand', cursive;
+      font-size: 22px;
+      color: #c4845f;
+      margin-bottom: 4px;
+    ">🍑 Shipping Callandar 🍑</div>
+
+    <div style="
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: #bbb;
+      margin-bottom: 16px;
+    ">Current Order Lead Time</div>
+
+    <div style="
+      width: 100%;
+      height: 1px;
+      background: linear-gradient(to right, transparent, #e8d5c4, transparent);
+      margin-bottom: 18px;
+    "></div>
+
+    <div style="font-size: 13px; color: #888; margin-bottom: 8px;">
+      📦 Orders placed today estimated to ship by
+    </div>
+
+    <div id="callandar-modal-date" style="
+      font-family: 'Shrikhand', cursive;
+      font-size: 30px;
+      color: #1a1a1a;
+      min-height: 38px;
+    ">loading…</div>
+  </div>
+</div>
+
+<script>
+(function () {
+  fetch("https://lead-time-tracker.netlify.app/.netlify/functions/lead-time")
+    .then(function (r) { return r.json(); })
+    .then(function (data) {
+      document.getElementById("callandar-modal-date").textContent = data.estimatedDate || "—";
+    })
+    .catch(function () {
+      var el = document.getElementById("callandar-modal-date");
+      el.textContent = "Check back soon";
+      el.style.fontSize = "16px";
+      el.style.color = "#aaa";
+    });
+})();
+</script>

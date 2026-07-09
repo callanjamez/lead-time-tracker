@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>CJ's Closet Admin</title>
+  <link rel="apple-touch-icon" href="/admin/logo.png">
+  <link rel="icon" href="/admin/logo.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="CJ's Closet Admin">
+  <link href="https://fonts.googleapis.com/css2?family=Shrikhand&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+    html, body { overflow-x: hidden; width: 100%; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: #f0f0f5;
+      min-height: 100vh;
+    }
+
+    /* ── PIN SCREEN ── */
+    #pin-screen {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      gap: 28px;
+      padding: 40px 20px;
+    }
+
+    .app-icon { width: 90px; height: 90px; object-fit: contain; }
+    .app-title { font-size: 22px; font-weight: 700; color: #1a1a2e; text-align: center; }
+    .pin-subtitle { font-size: 14px; color: #999; margin-top: -16px; }
+    .pin-dots { display: flex; gap: 20px; }
+
+    .pin-dot {
+      width: 16px; height: 16px; border-radius: 50%;
+      border: 2px solid #1a1a2e; background: transparent; transition: background 0.12s;
+    }
+    .pin-dot.filled { background: #1a1a2e; }
+    .pin-dot.error  { border-color: #e53935; background: #e53935; }
+
+    #pin-error { font-size: 14px; color: #e53935; height: 18px; text-align: center; margin-top: -12px; }
+
+    .numpad { display: grid; grid-template-columns: repeat(3, 80px); gap: 12px; }
+
+    .numpad-btn {
+      width: 80px; height: 80px; border-radius: 50%; border: none;
+      background: white; font-size: 26px; font-weight: 400; color: #1a1a2e;
+      cursor: pointer; box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+      transition: transform 0.08s, background 0.1s;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .numpad-btn:active { transform: scale(0.9); background: #e0e0ea; }
+    .numpad-btn.ghost  { background: transparent; box-shadow: none; pointer-events: none; }
+    .numpad-btn.back   { background: #e8e8f0; font-size: 20px; }
+
+    @keyframes shake {
+      0%,100% { transform: translateX(0); }
+      20% { transform: translateX(-8px); }
+      40% { transform: translateX(8px); }
+      60% { transform: translateX(-8px); }
+      80% { transform: translateX(8px); }
+    }
+    .shake { animation: shake 0.4s ease; }
+
+    /* ── CAL SCREEN ── */
+    #cal-screen { display: none; flex-direction: column; min-height: 100vh; }
+
+    .cal-header {
+      background: #1a1a2e; color: white;
+      padding: 18px 20px 14px;
+      display: flex; flex-direction: column; align-items: center; gap: 4px;
+      position: sticky; top: 0; z-index: 100;
+    }
+    .header-logo { height: 48px; object-fit: contain; margin-bottom: 2px; }
+    .brand-name { font-family: 'Shrikhand', cursive; font-size: 28px; color: white; line-height: 1.1; text-align: center; }
+    .brand-sub  { font-family: 'Shrikhand', cursive; font-size: 14px; color: rgba(255,255,255,0.55); text-align: center; }
+
+    /* ── QUEUE SECTION ── */
+    #queue-section {
+      background: #f0f0f5;
+      padding: 14px 14px 6px;
+    }
+
+    .queue-label {
+      font-size: 20px;
+      font-weight: 700;
+      color: #1a1a2e;
+      margin-bottom: 8px;
+      text-align: center;
+    }
+
+    #queue-card-wrap {
+      position: relative;
+      overflow: hidden;
+      border-radius: 14px;
+    }
+
+    .order-card {
+      background: white;
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.07);
+      transition: transform 0.25s ease, opacity 0.25s ease;
+    }
+
+    .order-card-header {
+      background: #1a1a2e;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .order-number {
+      font-size: 13px;
+      font-weight: 700;
+      color: white;
+      letter-spacing: 0.3px;
+    }
+
+    .order-counter {
+      font-size: 11px;
+      color: rgba(255,255,255,0.5);
+    }
+
+    .order-date {
+      font-size: 11px;
+      color: rgba(255,255,255,0.6);
+      margin-top: 1px;
+    }
+
+    .order-nav {
+      display: flex;
+      gap: 6px;
+    }
+
+    .onav-btn {
+      width: 28px; height: 28px; border-radius: 50%; border: none;
+      background: rgba(255,255,255,0.15); color: white;
+      font-size: 16px; cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      transition: background 0.1s;
+    }
+    .onav-btn:disabled { opacity: 0.25; }
+    .onav-btn:not(:disabled):active { background: rgba(255,255,255,0.3); }
+
+    .order-items { padding: 10px 14px; }
+
+    .order-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 0;
+      border-bottom: 1px solid #f5f5f5;
+    }
+    .order-item:last-child { border-bottom: none; }
+
+    .item-img {
+      width: 48px; height: 48px; border-radius: 8px;
+      object-fit: cover; background: #f0f0f0; flex-shrink: 0;
+    }
+
+    .item-img-placeholder {
+      width: 48px; height: 48px; border-radius: 8px;
+      background: #f0f0f5; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 20px;
+    }
+
+    .item-info { flex: 1; min-width: 0; }
+
+    .item-name {
+      font-size: 13px; font-weight: 600; color: #1a1a2e;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+
+    .item-meta {
+      font-size: 11px; color: #999; margin-top: 2px;
+      display: flex; align-items: center; gap: 6px;
+    }
+
+    .timing-dot {
+      width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0;
+    }
+    .timing-dot.counts { background: #c4845f; }
+    .timing-dot.exempt { background: #ddd; }
+
+    .order-footer {
+      padding: 8px 14px 10px;
+      border-top: 1px solid #f0f0f0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .customer-notes {
+      font-size: 13px;
+      color: #444;
+      line-height: 1.6;
+      word-break: break-word;
+    }
+
+    .copy-btn {
+      font-size: 10px;
+      padding: 2px 8px;
+      border-radius: 6px;
+      border: 1px solid #ddd;
+      background: #f0f0f5;
+      color: #666;
+      cursor: pointer;
+      vertical-align: middle;
+      margin-left: 6px;
+    }
+    .copy-btn:active { background: #ddd; }
+
+    .wear-days-badge {
+      font-size: 11px;
+      font-weight: 700;
+      color: #c4845f;
+      background: #fdf0e8;
+      padding: 3px 8px;
+      border-radius: 20px;
+      white-space: nowrap;
+      align-self: flex-end;
+    }
+
+    .drive-btn {
+      flex: 1;
+      background: #1a73e8;
+      color: white;
+      border: none;
+      padding: 9px 14px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      transition: background 0.15s;
+    }
+    .drive-btn:disabled { opacity: 0.5; }
+    .drive-btn:not(:disabled):active { background: #1557b0; }
+    .drive-btn.open { background: #188038; }
+
+    .queue-empty {
+      background: white;
+      border-radius: 14px;
+      padding: 20px;
+      text-align: center;
+      color: #aaa;
+      font-size: 14px;
+    }
+
+    /* ── CALENDAR ── */
+    .section-label {
+      font-size: 20px;
+      font-weight: 700;
+      color: #1a1a2e;
+      padding: 16px 16px 8px;
+      background: #f0f0f5;
+      text-align: center;
+    }
+
+    .month-nav {
+      background: white;
+      padding: 10px 20px;
+      display: flex; align-items: center; justify-content: space-between;
+      border-bottom: 1px solid #f0f0f0;
+    }
+
+    .mnav-btn {
+      width: 32px; height: 32px; border-radius: 50%; border: none;
+      background: #f0f0f5; color: #1a1a2e;
+      font-size: 20px; cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+    }
+
+    #month-label { font-size: 15px; font-weight: 700; color: #1a1a2e; }
+
+    .day-names {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      background: white;
+      border-bottom: 1px solid #f0f0f0;
+      padding: 4px 4px 2px;
+      width: 100%;
+    }
+
+    .day-name {
+      text-align: center; font-size: 10px; font-weight: 600;
+      color: #aaa; text-transform: uppercase;
+    }
+    .day-name:first-child { color: #ddd; }
+
+    #cal-grid {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      background: white;
+      padding: 4px; gap: 3px;
+      width: 100%; overflow: hidden;
+    }
+
+    .day-cell {
+      aspect-ratio: 1; min-width: 0;
+      display: flex; align-items: center; justify-content: center;
+      border-radius: 50%; font-size: 14px; font-weight: 400;
+      cursor: pointer; color: #1a1a2e;
+      transition: background 0.12s, transform 0.08s;
+      user-select: none;
+    }
+    .day-cell:active { transform: scale(0.85); }
+    .day-cell.empty  { pointer-events: none; }
+    .day-cell.sunday { color: #ddd; pointer-events: none; }
+    .day-cell.past   { color: #ccc; pointer-events: none; }
+    .day-cell.today  { border: 2px solid #1a1a2e; font-weight: 700; }
+    .day-cell.blackout { background: #e53935; color: white !important; }
+    .day-cell.today.blackout { border-color: #b71c1c; }
+
+    .save-bar {
+      position: sticky; bottom: 0;
+      background: white; border-top: 1px solid #ebebeb;
+      padding: 12px 20px;
+      padding-bottom: max(12px, env(safe-area-inset-bottom));
+      display: flex; flex-direction: column; align-items: center; gap: 6px;
+    }
+
+    #save-btn {
+      background: #1a1a2e; color: white;
+      border: none; padding: 15px 40px; border-radius: 12px;
+      font-size: 16px; font-weight: 600; cursor: pointer;
+    }
+    #save-btn:disabled { opacity: 0.45; }
+
+    #save-status { font-size: 13px; color: #aaa; min-width: 70px; text-align: center; }
+    #save-status.ok  { color: #43a047; font-weight: 600; }
+    #save-status.err { color: #e53935; }
+
+    /* slide animation */
+    @keyframes slideInRight { from { transform: translateX(60px); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
+    @keyframes slideInLeft  { from { transform: translateX(-60px); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
+    .slide-in-right { animation: slideInRight 0.22s ease; }
+    .slide-in-left  { animation: slideInLeft 0.22s ease; }
+  </style>
+</head>
+<body>
+
+<!-- PIN Screen -->
+<div id="pin-screen">
+  <img class="app-icon" src="/admin/logo.png" alt="Logo">
+  <div class="app-title">CJ's Closet Admin</div>
+  <p class="pin-subtitle">Enter your 4-digit PIN</p>
+  <div class="pin-dots" id="pin-dots">
+    <div class="pin-dot" id="dot-0"></div>
+    <div class="pin-dot" id="dot-1"></div>
+    <div class="pin-dot" id="dot-2"></div>
+    <div class="pin-dot" id="dot-3"></div>
+  </div>
+  <div id="pin-error"></div>
+  <div class="numpad">
+    <button class="numpad-btn" data-d="1">1</button>
+    <button class="numpad-btn" data-d="2">2</button>
+    <button class="numpad-btn" data-d="3">3</button>
+    <button class="numpad-btn" data-d="4">4</button>
+    <button class="numpad-btn" data-d="5">5</button>
+    <button class="numpad-btn" data-d="6">6</button>
+    <button class="numpad-btn" data-d="7">7</button>
+    <button class="numpad-btn" data-d="8">8</button>
+    <button class="numpad-btn" data-d="9">9</button>
+    <button class="numpad-btn ghost"></button>
+    <button class="numpad-btn" data-d="0">0</button>
+    <button class="numpad-btn back" id="back-btn">⌫</button>
+  </div>
+</div>
+
+<!-- Calendar Screen -->
+<div id="cal-screen">
+  <div class="cal-header">
+    <img class="header-logo" src="/admin/logo.png" alt="Logo">
+    <div class="brand-name">Callan's Closet</div>
+    <div class="brand-sub">Admin "Callandar"</div>
+  </div>
+
+  <!-- Queue -->
+  <div id="queue-section">
+    <div class="queue-label">Order Queue</div>
+    <div id="queue-card-wrap">
+      <div class="queue-empty" id="queue-loading">Loading queue…</div>
+    </div>
+  </div>
+
+  <!-- Blackout Calendar -->
+  <div class="section-label">Blackout Dates</div>
+  <div class="month-nav">
+    <button class="mnav-btn" id="prev-mo">‹</button>
+    <div id="month-label"></div>
+    <button class="mnav-btn" id="next-mo">›</button>
+  </div>
+  <div class="day-names">
+    <div class="day-name">Sun</div>
+    <div class="day-name">Mon</div>
+    <div class="day-name">Tue</div>
+    <div class="day-name">Wed</div>
+    <div class="day-name">Thu</div>
+    <div class="day-name">Fri</div>
+    <div class="day-name">Sat</div>
+  </div>
+  <div id="cal-grid"></div>
+  <div class="save-bar">
+    <span id="save-status"></span>
+    <button id="save-btn">Save Blackout Dates</button>
+  </div>
+</div>
+
+<script>
+const BLACKOUTS_API = "/.netlify/functions/blackouts";
+const QUEUE_API = "/.netlify/functions/lead-time?mode=queue";
+const DRIVE_ICON = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 87.3 78" width="15" height="15" style="flex-shrink:0"><path d="m6.6 66.85 3.85 6.65c.8 1.4 1.95 2.5 3.3 3.3l13.75-23.8h-27.5c0 1.55.4 3.1 1.2 4.5z" fill="#0066da"/><path d="m43.65 25-13.75-23.8c-1.35.8-2.5 1.9-3.3 3.3l-25.4 44a9.06 9.06 0 0 0-1.2 4.5h27.5z" fill="#00ac47"/><path d="m73.55 76.8c1.35-.8 2.5-1.9 3.3-3.3l1.6-2.75 7.65-13.25c.8-1.4 1.2-2.95 1.2-4.5h-27.5l5.85 11.5z" fill="#ea4335"/><path d="m43.65 25 13.75-23.8c-1.35-.8-2.9-1.2-4.5-1.2h-18.5c-1.6 0-3.15.45-4.5 1.2z" fill="#00832d"/><path d="m59.8 53h-32.3l-13.75 23.8c1.35.8 2.9 1.2 4.5 1.2h50.8c1.6 0 3.15-.45 4.5-1.2z" fill="#2684fc"/><path d="m73.4 26.5-12.7-22c-.8-1.4-1.95-2.5-3.3-3.3l-13.75 23.8 16.15 28h27.45c0-1.55-.4-3.1-1.2-4.5z" fill="#ffba00"/></svg>`;
+const MONTHS = ["January","February","March","April","May","June",
+                "July","August","September","October","November","December"];
+
+let pin = "", sessionPin = sessionStorage.getItem("lt_pin") || "";
+let blackouts = new Set();
+let viewMonth = new Date(); viewMonth.setDate(1);
+let queue = [], queueIdx = 0;
+let touchStartX = 0;
+
+// ── PIN ──
+
+function updateDots() {
+  for (let i = 0; i < 4; i++) {
+    const d = document.getElementById("dot-" + i);
+    d.classList.toggle("filled", i < pin.length);
+    d.classList.remove("error");
+  }
+}
+
+function pinError(msg) {
+  for (let i = 0; i < 4; i++) document.getElementById("dot-" + i).classList.add("error");
+  document.getElementById("pin-error").textContent = msg;
+  const dots = document.getElementById("pin-dots");
+  dots.classList.add("shake");
+  setTimeout(() => { dots.classList.remove("shake"); pin = ""; updateDots(); document.getElementById("pin-error").textContent = ""; }, 600);
+}
+
+async function tryPin(p, silent) {
+  try {
+    const r = await fetch(BLACKOUTS_API, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ pin: p })
+    });
+    if (r.status === 401) { if (!silent) pinError("Incorrect PIN"); return; }
+    const data = await r.json();
+    sessionStorage.setItem("lt_pin", p);
+    sessionPin = p;
+    blackouts = new Set(data.dates || []);
+    showCal();
+  } catch (e) {
+    if (!silent) pinError("Connection error");
+  }
+}
+
+document.querySelectorAll(".numpad-btn[data-d]").forEach(btn => {
+  btn.addEventListener("click", () => {
+    if (pin.length >= 4) return;
+    pin += btn.dataset.d;
+    updateDots();
+    if (pin.length === 4) tryPin(pin, false);
+  });
+});
+
+document.getElementById("back-btn").addEventListener("click", () => {
+  pin = pin.slice(0, -1);
+  updateDots();
+  document.getElementById("pin-error").textContent = "";
+});
+
+// ── QUEUE ──
+
+async function loadQueue() {
+  try {
+    const r = await fetch(QUEUE_API);
+    queue = await r.json();
+    queueIdx = 0;
+    renderOrderCard("right");
+  } catch {
+    document.getElementById("queue-card-wrap").innerHTML = '<div class="queue-empty">Unable to load queue</div>';
+  }
+}
+
+function fmtDate(str) {
+  const d = new Date(str);
+  return d.toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" });
+}
+
+function formatNotes(raw) {
+  if (!raw) return '';
+  const esc = raw.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  return esc
+    .replace(/Note\s*\/\s*Additional Info\s*(\(Keep it simple\))?\s*:?\s*/i,
+             '<strong>Note / Additional Info</strong><br>')
+    .replace(/Where should I send your custom content\?\s*:?\s*/i,
+             '<strong>Content Delivery Method</strong><br>')
+    .replace(/Username for\s*(the\s)?above\s*:?\s*([^\n]*)/i, (match, the, value) => {
+      const v = value.trim();
+      const esc = v.replace(/"/g, '&quot;');
+      return `<strong>email/user:</strong> ${v} <button class="copy-btn" onclick="copyValue(this)" data-copy="${esc}">Copy</button>`;
+    })
+    .replace(/\n/g, '<br>');
+}
+
+function renderOrderCard(dir) {
+  const wrap = document.getElementById("queue-card-wrap");
+  if (!queue.length) {
+    wrap.innerHTML = '<div class="queue-empty">No orders in queue 🎉</div>';
+    return;
+  }
+
+  const o = queue[queueIdx];
+  const animClass = dir === "right" ? "slide-in-right" : "slide-in-left";
+
+  const itemsHtml = [...o.items].sort((a, b) => b.countsForTime - a.countsForTime).map(item => {
+    const img = item.imageUrl
+      ? `<img class="item-img" src="${item.imageUrl}" alt="" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">`
+        + `<div class="item-img-placeholder" style="display:none">📦</div>`
+      : `<div class="item-img-placeholder">📦</div>`;
+
+    const dot = item.countsForTime
+      ? `<span class="timing-dot counts"></span><span>${item.qty} day${item.qty > 1 ? "s" : ""}</span>`
+      : `<span class="timing-dot exempt"></span><span>add-on</span>`;
+
+    return `<div class="order-item">
+      ${img}
+      <div class="item-info">
+        <div class="item-name">${item.name}</div>
+        <div class="item-meta">qty ${item.qty} &nbsp;·&nbsp; ${dot}</div>
+      </div>
+    </div>`;
+  }).join("");
+
+  const notes = o.customerNotes
+    ? `<div class="customer-notes">${formatNotes(o.customerNotes)}</div>`
+    : ``;
+
+  const has5MinVid = o.items.some(i => i.sku === "5-MIN-VID");
+  const driveRow = has5MinVid
+    ? `<div style="display:flex;align-items:center;gap:8px;margin-top:6px">
+         <button class="drive-btn" id="drive-btn">${DRIVE_ICON} Create Drive Folder</button>
+         <div class="wear-days-badge">${o.wearDays} wear day${o.wearDays !== 1 ? "s" : ""}</div>
+       </div>`
+    : `<div style="display:flex;justify-content:flex-end;margin-top:${notes ? "6px" : "0"}">
+         <div class="wear-days-badge">${o.wearDays} wear day${o.wearDays !== 1 ? "s" : ""}</div>
+       </div>`;
+
+  wrap.innerHTML = `<div class="order-card ${animClass}">
+    <div class="order-card-header">
+      <div>
+        <div class="order-number">Order #${o.orderNumber}</div>
+        <div class="order-date">Placed ${fmtDate(o.orderDate)}</div>
+      </div>
+      <div style="display:flex;align-items:center;gap:10px">
+        <span class="order-counter">${queueIdx + 1} of ${queue.length}</span>
+        <div class="order-nav">
+          <button class="onav-btn" id="q-prev" ${queueIdx === 0 ? "disabled" : ""}>‹</button>
+          <button class="onav-btn" id="q-next" ${queueIdx === queue.length - 1 ? "disabled" : ""}>›</button>
+        </div>
+      </div>
+    </div>
+    <div class="order-items">${itemsHtml}</div>
+    <div class="order-footer">
+      ${notes}
+      ${driveRow}
+    </div>
+  </div>`;
+
+  if (has5MinVid) {
+    document.getElementById("drive-btn").addEventListener("click", () => createDriveFolder(o.orderNumber));
+  }
+
+  document.getElementById("q-prev").addEventListener("click", () => { queueIdx--; renderOrderCard("left"); });
+  document.getElementById("q-next").addEventListener("click", () => { queueIdx++; renderOrderCard("right"); });
+
+  // Swipe
+  const card = wrap.querySelector(".order-card");
+  card.addEventListener("touchstart", e => { touchStartX = e.touches[0].clientX; }, { passive: true });
+  card.addEventListener("touchend", e => {
+    const delta = touchStartX - e.changedTouches[0].clientX;
+    if (delta > 50 && queueIdx < queue.length - 1) { queueIdx++; renderOrderCard("right"); }
+    else if (delta < -50 && queueIdx > 0) { queueIdx--; renderOrderCard("left"); }
+  });
+}
+
+// ── CALENDAR ──
+
+function dateStr(y, m, d) {
+  return `${y}-${String(m+1).padStart(2,"0")}-${String(d).padStart(2,"0")}`;
+}
+
+function isToday(y, m, d) {
+  const t = new Date();
+  return t.getFullYear() === y && t.getMonth() === m && t.getDate() === d;
+}
+
+function isPast(y, m, d) {
+  const today = new Date(); today.setHours(0,0,0,0);
+  return new Date(y, m, d) < today;
+}
+
+function renderCal() {
+  const grid = document.getElementById("cal-grid");
+  grid.innerHTML = "";
+  const y = viewMonth.getFullYear(), mo = viewMonth.getMonth();
+  document.getElementById("month-label").textContent = MONTHS[mo] + " " + y;
+
+  const firstDay = new Date(y, mo, 1).getDay();
+  const days = new Date(y, mo + 1, 0).getDate();
+
+  for (let i = 0; i < firstDay; i++) {
+    const e = document.createElement("div"); e.className = "day-cell empty"; grid.appendChild(e);
+  }
+
+  for (let d = 1; d <= days; d++) {
+    const ds = dateStr(y, mo, d);
+    const isSun = new Date(y, mo, d).getDay() === 0;
+    const past = isPast(y, mo, d);
+    const cell = document.createElement("div");
+    cell.className = "day-cell";
+    cell.textContent = d;
+    if (isSun) cell.classList.add("sunday");
+    else if (past) cell.classList.add("past");
+    else {
+      if (blackouts.has(ds)) cell.classList.add("blackout");
+      cell.addEventListener("click", () => {
+        if (blackouts.has(ds)) { blackouts.delete(ds); cell.classList.remove("blackout"); }
+        else { blackouts.add(ds); cell.classList.add("blackout"); }
+        const s = document.getElementById("save-status");
+        s.textContent = ""; s.className = "";
+      });
+    }
+    if (isToday(y, mo, d)) cell.classList.add("today");
+    grid.appendChild(cell);
+  }
+}
+
+document.getElementById("prev-mo").addEventListener("click", () => { viewMonth.setMonth(viewMonth.getMonth() - 1); renderCal(); });
+document.getElementById("next-mo").addEventListener("click", () => { viewMonth.setMonth(viewMonth.getMonth() + 1); renderCal(); });
+
+document.getElementById("save-btn").addEventListener("click", async () => {
+  const btn = document.getElementById("save-btn");
+  const status = document.getElementById("save-status");
+  btn.disabled = true;
+  status.textContent = "Saving…"; status.className = "";
+  const today = new Date(); today.setHours(0,0,0,0);
+  const toSave = [...blackouts].filter(d => new Date(d + "T12:00:00") >= today);
+  try {
+    const r = await fetch(BLACKOUTS_API, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ pin: sessionPin, dates: toSave })
+    });
+    if (r.ok) { blackouts = new Set(toSave); status.textContent = "✓ Saved"; status.className = "ok"; }
+    else { status.textContent = "Failed"; status.className = "err"; }
+  } catch { status.textContent = "Network error"; status.className = "err"; }
+  btn.disabled = false;
+});
+
+function copyValue(btn) {
+  const text = btn.dataset.copy;
+  const finish = () => {
+    btn.textContent = 'Copied!';
+    btn.style.background = '#43a047';
+    btn.style.color = 'white';
+    btn.style.borderColor = '#43a047';
+    setTimeout(() => {
+      btn.textContent = 'Copy';
+      btn.style.background = '';
+      btn.style.color = '';
+      btn.style.borderColor = '';
+    }, 1500);
+  };
+  if (navigator.clipboard) {
+    navigator.clipboard.writeText(text).then(finish).catch(() => {
+      fallbackCopy(text); finish();
+    });
+  } else {
+    fallbackCopy(text); finish();
+  }
+}
+
+function fallbackCopy(text) {
+  const ta = document.createElement('textarea');
+  ta.value = text;
+  ta.style.cssText = 'position:fixed;opacity:0';
+  document.body.appendChild(ta);
+  ta.select();
+  document.execCommand('copy');
+  document.body.removeChild(ta);
+}
+
+async function createDriveFolder(orderNumber) {
+  const btn = document.getElementById("drive-btn");
+  btn.disabled = true;
+  btn.textContent = "Creating…";
+  try {
+    const r = await fetch("/.netlify/functions/drive-folder", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ pin: sessionPin, orderNumber })
+    });
+    const data = await r.json();
+    if (data.url) {
+      btn.innerHTML = DRIVE_ICON + " Open Folder";
+      btn.classList.add("open");
+      btn.disabled = false;
+      btn.addEventListener("click", () => window.open(data.url, "_blank"), { once: true });
+    } else {
+      btn.textContent = "Error — try again";
+      btn.disabled = false;
+    }
+  } catch {
+    btn.textContent = "Error — try again";
+    btn.disabled = false;
+  }
+}
+
+function showCal() {
+  document.getElementById("pin-screen").style.display = "none";
+  const s = document.getElementById("cal-screen");
+  s.style.display = "flex"; s.style.flexDirection = "column";
+  renderCal();
+  loadQueue();
+}
+
+if (sessionPin) tryPin(sessionPin, true);
+</script>
+</body>
+</html>
